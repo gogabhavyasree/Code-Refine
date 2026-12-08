@@ -1,0 +1,29 @@
+# Version control & OS noise
+.git
+.gitignore
+.DS_Store
+*.log
+
+# Secrets (never bake env files into Docker images; inject at runtime)
+.env
+backend/.env
+frontend/.env
+
+# Local virtual environments & dependencies
+backend/.venv
+.venv
+venv
+node_modules
+frontend/node_modules
+
+# Local build outputs & caches
+frontend/dist
+**/__pycache__
+**/*.pyc
+**/*.pyo
+.pytest_cache
+
+# Local runtime state (persisted via Docker volumes instead)
+backend/coderefine.db
+backend/chroma_db
+backend/uploads

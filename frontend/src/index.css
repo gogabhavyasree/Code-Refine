@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-emerald-sidebar: #064B3C;
+  --color-emerald-canvas: #EAF5EF;
+  --color-emerald-card: #FFFFFF;
+  --color-emerald-primary: #176B50;
+  --color-emerald-button: #087A55;
+  --color-emerald-button-hover: #065E43;
+  --color-emerald-accent: #32A879;
+  --color-emerald-mint: #DCEFE5;
+  --color-emerald-soft: #B8DDC8;
+  --color-emerald-text: #173C30;
+  --color-emerald-muted: #668276;
+  --color-emerald-border: #C8E4D3;
+  --color-success: #087A55;
+  --color-error: #DC2626;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #EAF5EF;
+    color: #173C30;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Crisp white cards & subtle emerald shadows */
+.glass-panel,
+.dash-surface {
+  background-color: #FFFFFF;
+  border: 1px solid #C8E4D3;
+  box-shadow: 0 4px 18px -6px rgba(6, 75, 60, 0.08), 0 1px 3px rgba(6, 75, 60, 0.04);
+}
+
+.glass-card {
+  background-color: #FFFFFF;
+  border: 1px solid #C8E4D3;
+  box-shadow: 0 2px 8px -4px rgba(6, 75, 60, 0.06);
+}
+
+.glass-card:hover {
+  border-color: #32A879;
+  box-shadow: 0 6px 16px -6px rgba(6, 75, 60, 0.12);
+}
+
+.dash-inset {
+  background-color: #EAF5EF;
+  border: 1px solid #C8E4D3;
+}
+
+@keyframes viewEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes floatSymbol {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(3deg);
+  }
+}
+
+@keyframes floatSymbolAlt {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(-3deg);
+  }
+}
+
+@keyframes blinkCursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes subtleTyping {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+.animate-view-enter {
+  animation: viewEnter 0.25s ease-out forwards;
+}
+
+.animate-shake {
+  animation: shake 0.34s ease-in-out;
+}
+
+.animate-float-symbol {
+  animation: floatSymbol 3.8s ease-in-out infinite;
+}
+
+.animate-float-symbol-alt {
+  animation: floatSymbolAlt 4.4s ease-in-out infinite;
+}
+
+.animate-blink-cursor {
+  animation: blinkCursor 1s step-end infinite;
+}
+
+.animate-subtle-typing {
+  animation: subtleTyping 2.8s ease-in-out infinite;
+}
+
+/* Emerald mint autofill styling */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #173C30;
+  -webkit-box-shadow: 0 0 0px 1000px #FFFFFF inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view-enter,
+  .animate-shake,
+  .animate-float-symbol,
+  .animate-float-symbol-alt,
+  .animate-blink-cursor,
+  .animate-subtle-typing {
+    animation: none !important;
+  }
+}
