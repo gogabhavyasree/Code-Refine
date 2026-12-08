@@ -7,7 +7,8 @@
  * - POST /auth/forgot-password -> { email }                        => { message }
  */
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
+import { API_BASE_URL, resolveAvatarUrl } from '../config/api';
+
 const TOKEN_STORAGE_KEY = 'coderefine_auth_token';
 const USER_STORAGE_KEY = 'coderefine_auth_user';
 const PROFILE_MAP_STORAGE_KEY = 'coderefine_user_profiles';
@@ -35,10 +36,16 @@ function writeProfileForEmail(email, profile) {
 function mergeSavedProfile(user) {
   if (!user || !user.email) return user;
   const saved = readProfileMap()[user.email.toLowerCase()];
-  if (!saved || typeof saved !== 'object') return user;
+  const merged =
+    saved && typeof saved === 'object'
+      ? {
+          ...user,
+          ...saved,
+        }
+      : user;
   return {
-    ...user,
-    ...saved,
+    ...merged,
+    avatar_url: resolveAvatarUrl(merged.avatar_url),
   };
 }
 
@@ -118,7 +125,9 @@ export function updateUserProfile({
       ? String(phone_number).trim()
       : baseUser.phone_number || '';
   const nextAvatar =
-    avatar_url !== undefined ? avatar_url : baseUser.avatar_url || '';
+    avatar_url !== undefined
+      ? resolveAvatarUrl(avatar_url)
+      : resolveAvatarUrl(baseUser.avatar_url || '');
 
   const updatedUser = {
     ...baseUser,
@@ -311,7 +320,7 @@ export async function uploadUserAvatarBlob({ email, blob, mimeType }) {
       throw new Error(data?.detail || `Failed to upload profile picture (${res.status}).`);
     }
 
-    const avatarUrl = data?.avatar_url;
+    const avatarUrl = resolveAvatarUrl(data?.avatar_url);
     if (!avatarUrl) {
       throw new Error('Server did not return uploaded avatar URL.');
     }

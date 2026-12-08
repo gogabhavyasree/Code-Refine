@@ -1,6 +1,5 @@
+import { API_BASE_URL } from '../config/api';
 import { getAuthSession } from './authApi';
-
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
 
 export const ANALYSIS_OPTIONS = [
   {
@@ -74,7 +73,7 @@ async function requestEndpoint(path, { method = 'GET', body } = {}) {
 
     if ((response.status === 404 || response.status === 405) && !data) {
       throw new Error(
-        `Backend API endpoint ${path} is unavailable (${response.status}) because FastAPI is not deployed at this URL. Deploy your FastAPI backend and set VITE_API_BASE_URL in Vercel Environment Variables.`
+        `Backend API endpoint ${path} is unavailable (${response.status}) at ${API_BASE_URL}. Verify the FastAPI backend is running and VITE_API_BASE_URL is configured.`
       );
     }
 

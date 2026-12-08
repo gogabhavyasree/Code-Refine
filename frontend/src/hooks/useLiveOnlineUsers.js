@@ -1,15 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
-
-function getWebSocketUrl() {
-  if (API_BASE_URL.startsWith('http://') || API_BASE_URL.startsWith('https://')) {
-    const wsBase = API_BASE_URL.replace(/^http/, 'ws');
-    return `${wsBase}/ws/online-users`;
-  }
-  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  return `${protocol}//${window.location.host}${API_BASE_URL}/ws/online-users`;
-}
+import { API_BASE_URL, getWebSocketUrl } from '../config/api';
 
 export function useLiveOnlineUsers(authSession) {
   const [onlineCount, setOnlineCount] = useState(0);

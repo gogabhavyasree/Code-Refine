@@ -24,18 +24,27 @@ FRONTEND_ASSETS_DIR = FRONTEND_DIST_DIR / "assets"
 FRONTEND_INDEX_FILE = FRONTEND_DIST_DIR / "index.html"
 
 
+DEFAULT_CORS_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+    "https://code-refine-rmgu.onrender.com",
+]
+
+
 def get_cors_origins() -> List[str]:
-    raw = os.getenv(
-        "CORS_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000",
-    )
-    origins = [origin.strip() for origin in raw.split(",") if origin.strip()]
-    return origins or [
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:8000",
-        "http://127.0.0.1:8000",
+    raw = os.getenv("CORS_ORIGINS", "")
+    configured = [
+        origin.strip().rstrip("/")
+        for origin in raw.split(",")
+        if origin.strip()
     ]
+    merged: List[str] = []
+    for origin in [*DEFAULT_CORS_ORIGINS, *configured]:
+        if origin not in merged:
+            merged.append(origin)
+    return merged
 
 
 app = FastAPI(

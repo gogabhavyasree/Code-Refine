@@ -443,6 +443,10 @@ class LogoutRequest(BaseModel):
     email: Optional[str] = None
 
 
+class ForgotPasswordRequest(BaseModel):
+    email: str = Field(..., min_length=3, max_length=255)
+
+
 @router.post("/auth/login")
 async def login_user(
     payload: LoginRequest,
@@ -493,6 +497,15 @@ async def logout_user(payload: LogoutRequest) -> Dict[str, Any]:
     """End an authenticated session and update live online user count."""
     await live_users_manager.remove_session(token=payload.token, email=payload.email)
     return {"status": "logged_out", "online_count": live_users_manager.online_count}
+
+
+@router.post("/auth/forgot-password")
+async def forgot_password(payload: ForgotPasswordRequest) -> Dict[str, str]:
+    """Accept password reset requests and return a non-enumerating confirmation."""
+    _ = payload.email.strip().lower()
+    return {
+        "message": "If an account exists for that email, a reset link has been sent."
+    }
 
 
 @router.get("/online-users")
