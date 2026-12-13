@@ -30,6 +30,7 @@ DEFAULT_CORS_ORIGINS = [
     "http://localhost:8000",
     "http://127.0.0.1:8000",
     "https://code-refine-rmgu.onrender.com",
+    "https://coderefine-frontend.onrender.com",
 ]
 
 
