@@ -25,9 +25,6 @@
 ### Dashboard
 ![CodeRefine Dashboard](docs/screenshots/dashboard.jpg)
 
-### Code Editor
-![CodeRefine Code Editor](docs/screenshots/code-editor.jpg)
-
 ### Code Review Results
 ![CodeRefine Code Review Results](docs/screenshots/code-review.jpg)
 
@@ -38,10 +35,13 @@
 ![CodeRefine Code Converter](docs/screenshots/code-converter.jpg)
 
 ### Review History
-![CodeRefine Review History](docs/screenshots/review-history.jpg)
+![CodeRefine Review History](docs/screenshots/review-history.png)
 
 ### Settings
-![CodeRefine Settings](docs/screenshots/settings.jpg)
+![CodeRefine Settings](docs/screenshots/settings.png)
+
+### User Profile
+![CodeRefine User Profile](docs/screenshots/user-profile.png)
 
 ---
 
@@ -50,6 +50,14 @@
 - **Frontend**: React, Vite, Tailwind CSS, Lucide Icons
 - **Backend**: FastAPI, Uvicorn, WebSockets, SQLAlchemy (SQLite), Pydantic
 - **AI & RAG**: Groq AI, ChromaDB, Sentence Transformers
+- **Deployment**: Render (Static Site frontend + FastAPI Web Service backend)
+
+---
+
+## Deployment
+
+- **Live Frontend**: [https://coderefine-frontend.onrender.com](https://coderefine-frontend.onrender.com)
+- **Production API Configuration**: Set `VITE_API_BASE_URL` in `frontend/.env.production` to point to the deployed FastAPI backend `/api` base URL, and configure `CORS_ORIGINS` (or `DEFAULT_CORS_ORIGINS` in `backend/app/main.py`) to allow the frontend origin.
 
 ---
 
